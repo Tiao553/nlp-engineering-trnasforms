@@ -1,0 +1,6 @@
+defaults:
+  - _self_
+
+env: test
+log_level: DEBUG
+project_name: nlp-pipeline-test
