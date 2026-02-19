@@ -4,7 +4,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Code Style: Black](https://img.shields.io/badge/code%20style-black-000000.svg)](https://github.com/psf/black)
 
-**From Crawl to Trainable Corpora**
+## From Crawl to Trainable Corpora
 
 End-to-end pipeline for collecting, normalizing, cleaning, deduplicating, segmenting, tokenizing, and training NLP models on heterogeneous PT+EN textual sources.
 
@@ -91,16 +91,20 @@ graph LR
 
 ## 📂 Repository Structure
 
-```
+```text
 nlp-data-pipeline/
 ├── .pre-commit-config.yaml  # Code quality checks
 ├── configs/                 # Hydra configurations
+│   └── source.yaml          # ⚙️ CENTRAL SOURCE CONFIG
 ├── docs/                    # Detailed documentation
 │   ├── ADR/                 # Architecture Decision Records
-│   └── CORE.md              # Core Framework Docs 
+│   ├── CORE.md              # Core Framework Docs 
+│   ├── INGESTION.md         # Ingestion Orchestration & Loaders
+│   └── CRAWLER.md           # Crawler Architecture & Strategies
 ├── src/
 │   ├── core/                # Foundation (Contracts, Logs, Config)
-│   ├── crawler/             # Data ingestion
+│   ├── ingestion/           # Runners & Dump Loaders (Wiki, Redis, CC)
+│   ├── crawler/             # Base, Web, & File Crawlers
 │   ├── parsers/             # Text extraction
 │   ├── cleaning/            # Normalization & PII removal
 │   ├── dedup/               # MinHash/LSH deduplication
@@ -137,13 +141,24 @@ Every document flows through the pipeline in this format:
 
 ---
 
-## 🗺️ Roadmap
+## 🧪 Experiments & Roadmap
 
-- [ ] **Phase 1: Ingestion** - Crawlers and Parsers
-- [ ] **Phase 2: Cleaning** - Normalization and Filtering
-- [ ] **Phase 3: Deduplication** - Exact and Fuzzy dedup
-- [ ] **Phase 4: Tokenization** - Training BPE/WordPiece
-- [ ] **Phase 5: Training** - BERT/RoBERTa pre-training
+We are building this pipeline to strictly evaluate how data quality impacts model performance across different architectures.
+
+### Upcoming Experiments
+
+1. **Baseline Embeddings**: Train **Word2Vec** and **GloVe** on raw vs. clean data to measure semantic coherence shifts.
+2. **Statistical Models**: Compare **N-Gram** perplexity on different cleaning levels.
+3. **Transformers**: Pre-train **BERT** (bert-base-uncased) and **RoBERTa** models from scratch on our curated corpus.
+4. **Eval**: Downstream tasks (GLUE benchmark mechanisms) to prove data engineering ROI.
+
+### Phase Roadmap
+
+- [x] **Phase 1: Ingestion** - Crawlers, Dumps (Wiki/Reddit/CC), and Configuration.
+- [ ] **Phase 2: Cleaning** - Normalization, PII Redaction, Language ID.
+- [ ] **Phase 3: Deduplication** - MinHash/LSH at scale.
+- [ ] **Phase 4: Tokenization** - Custom BPE training.
+- [ ] **Phase 5: Training** - Distributed training loops.
 
 ---
 

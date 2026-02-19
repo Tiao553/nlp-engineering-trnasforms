@@ -1,0 +1,48 @@
+run_id: "run_2026_02_18"
+languages: ["pt", "en"]
+
+sources:
+  wikipedia:
+    enabled: true
+    mode: "dump" # dump | api
+    dumps:
+      - name: "ptwiki"
+        file: "data/raw/source=wikipedia/date=2026-02-18/ptwiki-latest-pages-articles.xml.bz2"
+      - name: "enwiki"
+        file: "data/raw/source=wikipedia/date=2026-02-18/enwiki-latest-pages-articles.xml.bz2"
+    output:
+      raw_dir: "data/raw/source=wikipedia"
+      canonical_path: "data/canonical/wikipedia.jsonl"
+
+  common_crawl:
+    enabled: true
+    mode: "wet_subset" # wet_subset | warc_subset
+    subset:
+      provider: "cc" # metadata only
+      wet_paths:
+        - "data/raw/source=common_crawl/date=2026-02-18/CC-MAIN-XXXX-XX/wet/part-00000.warc.wet.gz"
+        - "data/raw/source=common_crawl/date=2026-02-18/CC-MAIN-XXXX-XX/wet/part-00001.warc.wet.gz"
+      max_records: 200000
+      domains_allowlist: # opcional: só mantém docs desses domínios
+        - "wikipedia.org"
+        - "bbc.co.uk"
+        - "nytimes.com"
+        - "gov.br"
+    output:
+      raw_dir: "data/raw/source=common_crawl"
+      canonical_path: "data/canonical/common_crawl.jsonl"
+
+  reddit:
+    enabled: true
+    mode: "dump" # dump | api
+    dumps:
+      - file: "data/raw/source=reddit/date=2026-02-18/reddit_comments.zst"
+        kind: "comments"
+    filters:
+      subreddits_allowlist:
+        ["MachineLearning", "languagelearning", "brasil", "science"]
+      min_score: 1
+      keep_removed: false
+    output:
+      raw_dir: "data/raw/source=reddit"
+      canonical_path: "data/canonical/reddit.jsonl"
